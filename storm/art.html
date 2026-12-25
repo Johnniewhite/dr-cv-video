@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Onest;src:url(fonts/onest-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Onest;background:#fff;color:#0a0f2e;overflow:hidden}
+.cv{position:absolute;left:0;top:0;width:1000px;height:1414px;background:#fff;letter-spacing:-.015em}
+.cv>*{position:absolute;left:90px;white-space:nowrap}
+.n{top:84px;font-size:104px;font-weight:650;letter-spacing:-.045em}.r{top:216px;font-size:29px;color:#4b5172}
+.l{height:2px;width:820px;background:#cdd2e6}.h{font-size:23px;font-weight:650;color:#1a2afb}
+.p{top:338px;font-size:37px;line-height:54px;font-weight:500;letter-spacing:-.025em}.b{font-size:25px;font-weight:650}.t{font-size:23.5px}.m{color:#5b6184}
+.w{display:inline-block}
+.txt{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:#000;font-weight:650;letter-spacing:-.05em;white-space:pre;line-height:1.02}
+</style><body><script>
+const PEOPLE=[['Alex Morgan','Product Operations, Lagos','Operations Associate','Northline Studio'],['Sam Okoro','Marketing, Abuja','Marketing Assistant','Quillstone'],['Priya Shah','Finance, London','Accounts Assistant','Tidewell Group'],['Tunde Bello','Customer Support, Ibadan','Support Agent','Parcelwise'],['Maria Costa','Design, Leeds','Junior Designer','Ostrava Studio'],['Daniel Reed','Logistics, Bristol','Warehouse Lead','Norrin Logistics'],['Amina Yusuf','Data, Kano','Data Assistant','Mireth Systems'],['Leo Martin','Sales, Manchester','Sales Associate','Peak & Partner']];
+const OLD=['Hard-working team player seeking a','challenging role in a dynamic company.'],NEW=['I turn the questions customers keep','asking into guides that answer them.'];
+window.cv=(k,prof)=>{const[n,r,j,c]=PEOPLE[k];const L=(y,t,x='t')=>`<div class="${x}" style="top:${y}px">${t}</div>`,rule=y=>`<div class="l" style="top:${y}px"></div>`;
+ document.body.innerHTML=`<div class="cv"><div class="n">${n}</div><div class="r">${r}</div>${rule(278)}${L(300,'Profile','h')}<div class="p" id="prof">${prof||OLD.join('<br>')}</div>${rule(476)}${L(500,'Experience','h')}${L(540,j,'b')}${L(576,c+' &nbsp;2023 — Present','t m')}${L(620,'Responsible for day-to-day tasks and reporting.')}${L(656,'Worked with the team on a range of projects.')}${L(692,'Answered questions and kept records up to date.')}${L(752,'Assistant','b')}${L(788,'Brightline Stores &nbsp;2021 — 2023','t m')}${L(832,'Responsible for weekly reports.')}${L(868,'Helped new starters settle in.')}${rule(930)}${L(954,'Education','h')}${L(994,'Bachelor of Science','b')}${L(1030,'2017 — 2021','t m')}${rule(1092)}${L(1116,'Skills','h')}${L(1156,'Communication, teamwork, attention to detail,')}${L(1192,'problem solving, Microsoft Office')}${rule(1254)}${L(1300,'References available on request.','t m')}</div>`};
+/* the rewrite: u in 0..1 */
+const cl=x=>x<0?0:x>1?1:x,eo=x=>1-(1-cl(x))**3;
+window.rewrite=s=>{let i=0;const wrap=(ls,f)=>ls.map(l=>`<div style="height:54px">${l.split(' ').map(w=>f(w,i++)).join(' ')}</div>`).join('');
+ let h='';const st=eo(s/.35);
+ if(s<1.0){h+=`<div style="position:absolute;left:0;top:0;width:820px">${wrap(OLD,(w,k)=>{const u=cl((s-.42-k*.028)/.3);return`<span class="w" style="opacity:${1-u};transform:translate(${u*u*(k%2?26:-18)}px,${u*u*90}px) rotate(${u*(k%2?16:-13)}deg);filter:blur(${u*3}px)">${w}</span>`})}</div>`;
+  h+=OLD.map((l,k)=>`<div style="position:absolute;left:-6px;top:${25+k*54}px;height:5px;width:${cl(st*2-k)*[612,662][k]}px;background:#1a2afb;opacity:${1-cl((s-.42)/.2)}"></div>`).join('')}
+ i=0;h+=`<div style="position:absolute;left:0;top:0;width:820px">${wrap(NEW,(w,k)=>{const u=eo((s-.86-k*.062)/.3);return`<span class="w" style="opacity:${u};transform:translateY(${(1-u)*-30}px);filter:blur(${(1-u)*5}px)">${w}</span>`})}</div>`;
+ document.getElementById('prof').innerHTML=h};
+window.big=(t,px,w)=>{document.body.innerHTML=`<div class="txt" style="font-size:${px}px;font-weight:${w||650}">${t}</div>`};
+</script>
