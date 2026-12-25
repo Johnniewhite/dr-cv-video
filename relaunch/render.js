@@ -1,6 +1,6 @@
 /* node render.js <out> [w h fps sub start end] ; stills: node render.js --stills "b1,b2,.." outdir [w h] */
 const {chromium}=require('playwright'),{spawn,execFileSync}=require('child_process'),fs=require('fs'),os=require('os'),path=require('path');
-const POST=process.env.POST||path.join(__dirname,'post'),URL='file://'+path.join(__dirname,'film.html')+'#r';
+const POST=process.env.POST||path.join(__dirname,'post'),URL='file://'+path.join(__dirname,process.env.FILM||'film.html')+'#r';
 const open=async(w,h)=>{const b=await chromium.launch({args:['--allow-file-access-from-files','--force-color-profile=srgb']});const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>console.error('PAGE',e.message));await p.goto(URL);await p.evaluate(()=>fontsOK);const c=await p.context().newCDPSession(p);
  const shot=async()=>Buffer.from((await c.send('Page.captureScreenshot',{format:'png',optimizeForSpeed:true})).data,'base64');return{b,p,shot}};
 const write=(s,d)=>new Promise(r=>s.write(d)?r():s.once('drain',r));

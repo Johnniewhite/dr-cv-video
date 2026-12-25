@@ -1,14 +1,4 @@
-/* DR CV relaunch film. Every frame is a pure function of time: seek(t) in seconds.
-   seek returns the lens and light values that post.c needs for that frame. */
-const W=innerWidth,H=innerHeight,V=H>W,P=1800,BPM=120,BT=60/BPM,END=38;
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t;
-const bez=(x1,y1,x2,y2)=>x=>{if(x<=0)return 0;if(x>=1)return 1;let a=0,b=1,t=x;for(let i=0;i<24;i++){const X=3*x1*t*(1-t)**2+3*x2*t*t*(1-t)+t**3;if(X<x)a=t;else b=t;t=(a+b)/2}return 3*y1*t*(1-t)**2+3*y2*t*t*(1-t)+t**3};
-const E={out:bez(.16,1,.3,1),io:bez(.7,0,.16,1),soft:bez(.45,0,.2,1),in:bez(.6,0,.9,.4),lin:x=>x};
-const pr=(b,a,d,e=E.out)=>e(cl((b-a)/d));
-const el=(p,h)=>{const d=document.createElement('div');d.innerHTML=h.trim();const n=d.firstChild;p.appendChild(n);return n};
-
-if(V)document.documentElement.classList.add('v');
+/* DR CV relaunch film: from the rejection email to the line that says it properly. */
 /* ---------- Mail: the replies people really get ---------- */
 const w0=$('#w0');
 const MAILS=[
@@ -78,13 +68,6 @@ const note=(x,y,w,h,p)=>el(w1,`<div class="note" style="left:${x}px;top:${y}px;w
 const n1=note(...V?[240,1470,1960]:[1480,1480,1960],'This could be anyone.');
 const n3=note(...V?[240,2470,2160]:[1300,2350,2000],'“Responsible for”<br>tells a reader nothing.');
 
-/* ---------- Type cards ---------- */
-const cards=[];
-/* [in, out, size, lines, colour]; a word prefixed with ~ is dimmed */
-const card=(a,b,size,lines,opt={})=>{let id=cards.length,n=0;
- const e=el($('#cards'),`<div class="card" style="font-size:${size*(V?.74:1)}px;${opt.css||''}">${lines.map(l=>`<div class="ln">${l.split(' ').map(w=>w==='@'?`<i>${LOGO('k'+id)}</i>`:`<i data-n="${n++}" style="${w[0]==='~'?'color:rgba(255,255,255,.5)':''}">${w.replace('~','')}&nbsp;</i>`).join('')}</div>`).join('')}</div>`);
- $$('.ln',e).forEach(l=>{const w=l.lastElementChild;w.innerHTML=w.innerHTML.replace(/&nbsp;$/,'')});
- cards.push({a,b,e,w:$$('i',e),st:opt.st??.32,...opt})};
 card(5,8,V?172:158,V?['Nobody','tells you why.']:['Nobody tells you why.'],{st:.3});
 card(8,10,V?190:210,['@ does.'],{st:.4});
 card(24,27,V?168:168,['Same work.','Said properly.'],{st:.5});
@@ -92,19 +75,6 @@ card(27,32,V?148:136,V?['Your CV talks','about you when','you’re not in','the 
 const fin=el($('#cards'),`<div class="card"><div id="fl" style="width:${V?760:860}px;color:#fff">${LOGO('fin')}</div><div id="fu" style="font-size:${V?116:116}px;font-weight:600;margin-top:${V?96:84}px;letter-spacing:-.03em">drcv.ai</div><div id="fs" style="font-size:${V?50:46}px;font-weight:450;margin-top:26px;color:rgba(255,255,255,.78);letter-spacing:-.015em">An honest second opinion on your CV. Free, no sign-up.</div></div>`);
 $('#fl .logo').style.cssText='width:100%;height:auto;transform:none;margin:0';
 if(V)$('#fs').style.cssText+=';max-width:820px;line-height:1.35';
-
-/* ---------- Camera ----------
-   Each path is a list of holds. Between holds the camera eases; a slow drift never stops. */
-const K=V?.62:1;
-const path=(keys)=>b=>{let i=0;while(i<keys.length-1&&b>=keys[i+1].at-keys[i+1].mv)i++;
- const k=keys[i],n=keys[i],p=i?keys[i-1]:k;const u=i?(k.e||E.io)(cl((b-(k.at-k.mv))/k.mv)):1;const o={};
- for(const q of['x','y','s','rx','ry','rz','f','A'])o[q]=q==='s'?Math.exp(mix(Math.log(p[q]),Math.log(k[q]),u)):mix(p[q]??0,k[q]??0,u);
- const d=b-(keys[0].at);const D=k.dr??1,Dp=p.dr??1,dd=mix(Dp,D,u);
- o.ry+=dd*1.9*Math.sin(d*.27+.4);o.rx+=dd*1.2*Math.sin(d*.21+1.7);o.s*=1+dd*.016*Math.sin(d*.33);o.x+=dd*(k.vx||0)*(b-k.at);return o};
-const setCam=(w,c)=>{const s=c.s*K;w.style.transform=`translate3d(${W/2}px,${H/2}px,${P-P/s}px) rotateX(${c.rx}deg) rotateY(${c.ry}deg) rotateZ(${c.rz||0}deg) translate3d(${-c.x}px,${-c.y}px,0)`;
- const r=Math.PI/180,nx=Math.sin(c.ry*r),ny=-Math.sin(c.rx*r)*Math.cos(c.ry*r),nz=Math.cos(c.rx*r)*Math.cos(c.ry*r),f=c.f||0,A=c.A||0;
- return[-A*f,A*(1+f)*nx/(P*nz),A*(1+f)*ny/(P*nz)]};
-const project=(c,x,y)=>{const r=Math.PI/180,s=c.s*K;let X=x-c.x,Y=y-c.y,Z=0,a=(c.rz||0)*r;[X,Y]=[X*Math.cos(a)-Y*Math.sin(a),X*Math.sin(a)+Y*Math.cos(a)];a=c.ry*r;[X,Z]=[X*Math.cos(a)+Z*Math.sin(a),-X*Math.sin(a)+Z*Math.cos(a)];a=c.rx*r;[Y,Z]=[Y*Math.cos(a)-Z*Math.sin(a),Y*Math.sin(a)+Z*Math.cos(a)];Z+=P-P/s;const k=P/(P-Z);return[W/2+X*k,H/2+Y*k]};
 
 const paper=path(V?[
  {at:10,mv:0,x:1440,y:1750,s:.56,rx:38,ry:-14,rz:9,A:46},
@@ -122,9 +92,6 @@ const paper=path(V?[
 const mailCam=V?[path([{at:0,mv:0,x:1120,y:830,s:.70,rx:16,ry:-15,rz:3,A:46}]),path([{at:1.5,mv:0,x:1120,y:3720,s:.69,rx:18,ry:15,rz:-3,A:46}]),path([{at:3,mv:0,x:1130,y:6900,s:.68,rx:18,ry:-12,rz:2,A:44}])]
  :[path([{at:0,mv:0,x:2700,y:650,s:.84,rx:17,ry:-19,rz:4,A:48}]),path([{at:1.5,mv:0,x:1040,y:3610,s:.70,rx:20,ry:18,rz:-4,A:48}]),path([{at:3,mv:0,x:1330,y:6760,s:.70,rx:20,ry:-14,rz:3,A:46}])];
 
-const show=(e,o)=>{e.style.opacity=o;e.style.visibility=o<=.001?'hidden':'visible'};
-const lift=(e,u,z=150)=>{show(e,cl(u*1.6));e.style.transform=`translate3d(0,${(1-u)*120}px,${z*u}px) rotateX(${(1-u)*-14}deg)`};
-const vis=(e,on)=>e.style.display=on?'block':'none';
 let ready=false;
 
 window.seek=t=>{
@@ -165,14 +132,8 @@ window.seek=t=>{
  /* background glow behind cards */
  $('#glow').style.background=b>=5&&b<10?'radial-gradient(60% 62% at 50% 112%,rgba(30,48,255,.42),rgba(8,12,60,0) 100%)':'none';
  show($('#cob'),pr(b,23.95,.35,E.soft));if(b>=23.95){vg=.22;hal=.05}
- /* type */
- cards.forEach(c=>{const on=b>=c.a&&b<c.b;c.e.style.display=on?'flex':'none';if(!on)return;
-  const o=pr(b,c.b-.25,.25,E.in);c.e.style.transform=`scale(${1+.035*(b-c.a)/(c.b-c.a)+.03*o})`;c.e.style.opacity=1-o;c.e.style.filter=o>0?`blur(${o*10}px)`:'none';
-  c.w.forEach((w,i)=>{const u=pr(b,c.a-.12+i*c.st,.9);w.style.opacity=u;w.style.transform=`translateY(${(1-u)*34}px)`;w.style.filter=u<1?`blur(${(1-u)*12}px)`:'none'})});
+ drawCards(b);
  fin.style.display=b>=32?'flex':'none';
  if(b>=32){[['#fl',31.85],['#fu',32.8],['#fs',33.4]].forEach(([s,a])=>{const u=pr(b,a,1.2),e=$(s);e.style.opacity=u;e.style.transform=`translateY(${(1-u)*36}px)`;e.style.filter=u<1?`blur(${(1-u)*10}px)`:'none'})}
  return[...g,...lamp,hal,vg,gr].map(x=>+x.toFixed(6)).join(' ')};
-/* Beats where things travel fast enough to need a sampled shutter */
-const FAST=[[0,.9],[1.5,2.4],[3,3.9],[10,12],[13.1,14.7],[16.9,20.9],[22.7,24.2]];
-window.isFast=t=>FAST.some(([a,b])=>t/BT>=a&&t/BT<=b);window.DUR=END*BT;window.fontsOK=document.fonts.load('500 40px Onest').then(()=>document.fonts.load('600 40px Onest')).then(()=>document.fonts.ready).then(()=>1);
-if(!navigator.webdriver&&location.hash!=='#r'){const s=performance.now();fontsOK.then(()=>{(function f(){seek(((performance.now()-s)/1000)%DUR);requestAnimationFrame(f)})()})}
+FAST=[[0,.9],[1.5,2.4],[3,3.9],[10,12],[13.1,14.7],[16.9,20.9],[22.7,24.2]];
