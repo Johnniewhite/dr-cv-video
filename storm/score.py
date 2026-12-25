@@ -53,6 +53,8 @@ for b, m, g in [(0, 69, .30), (1.5, 74, .22), (3, 77, .2), (8, 77, .3), (9.5, 74
     put(wet, b, felt(m, 3.4, .95), g * .8, .15); put(dry, b, felt(m, 3.4, .95), g * .85, .1)
 
 # ---- picture ----
+for b, g in ((.84, .15), (1.42, .13)): puts(dry, b, air(.26, 1500, 8000, 'bell', 1.4), g)   # the highlighter, once
+flock(2.7, 6.2, 260, .085, lambda u: .2 + .8 * u)                                           # then on every page
 put(sub, 0, boom(40, 1.6), .55)
 puts(wet, 2.1, air(5 * BT, 250, 8000, 'swell', 2.6), .24)                                   # the pull back
 flock(6.3, 8.8, 420, .10, hump); put(sub, 8, boom(38, 2.2), .7)                             # the field turns blue
@@ -62,9 +64,12 @@ flock(15.1, 20, 1700, .11, lambda u: min(1, .15 + u * 1.5)); puts(dry, 15.5, air
 put(sub, 20, boom(34, 3.2), .95); put(dry, 20, drum(44, 1.4), .6); puts(wet, 20, air(1.4, 400, 8000, 'bell', 1), .10)   # it opens
 put(sub, 21.5, boom(52, .8), .45); put(dry, 21.5, click(), .10); puts(wet, 21.1, air(.3, 700, 6000, 'swell', 2), .10)   # it finds you
 puts(wet, 22.4, air(1.6 * BT, 300, 7000, 'swell', 2.2), .16)
-for b in (24, 24.35): puts(dry, b, air(.24, 1400, 7500, 'bell', 1.4), .11)                  # struck out
-flock(24.8, 26, 40, .06, hump)
-for i in range(13): put(dry, 25.8 + i * .124, tick(1500 + 60 * i, .04), .05, -.5 + i * .08); put(wet, 25.8 + i * .124, pluck([77, 79, 81, 84, 86, 89, 91][i % 7], .5, 5000), .03)
+for b, m in ((24.12, 77), (27.96, 84)): put(wet, b, pluck(m, .7, 5000), .09); put(dry, b, tick(1300, .05), .07)   # margin notes
+for b in (24.6, 24.95): puts(dry, b, air(.24, 1400, 7500, 'bell', 1.4), .11)                # struck out
+for i, b in enumerate((26.84, 27.18, 27.52)): puts(dry, b, air(.26, 1600, 8000, 'bell', 1.4), .08); put(dry, b + .3, tick(2100 + 250 * i, .04), .07)   # the lines below follow
+flock(32.8, 33.6, 90, .09, hump); flock(33.9, 34.4, 40, .09, hump)                          # the wall turns over the words
+flock(25.3, 26.2, 40, .06, hump)
+for i in range(13): put(dry, 25.96 + i * .096, tick(1500 + 60 * i, .04), .05, -.5 + i * .08); put(wet, 25.96 + i * .096, pluck([77, 79, 81, 84, 86, 89, 91][i % 7], .5, 5000), .03)
 flock(29.4, 32.4, 1100, .10, rise); puts(wet, 29.4, air(2.6 * BT, 250, 9500, 'swell', 2.4), .28)                        # everything to the name
 put(sub, 32, boom(36, 3), .95); put(dry, 32, drum(46, 1.4), .6); puts(wet, 32, air(1.5, 400, 8000, 'bell', 1), .08)
 for b in (33, 34): put(wet, b, pluck(84 if b == 33 else 89, .7, 5000), .06)
