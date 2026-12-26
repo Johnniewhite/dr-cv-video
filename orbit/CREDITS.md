@@ -41,7 +41,6 @@ Fetch these into `assets/arch/hi` and `assets/live/hi`, then run `cutout.py`, `v
 - `p459402` https://www.pexels.com/photo/459402/
 - `p577514` https://www.pexels.com/photo/577514/
 - `p1486641` https://www.pexels.com/photo/1486641/
-- `p1567590` https://www.pexels.com/photo/1567590/
 - `p2414080` https://www.pexels.com/photo/2414080/
 - `p3184397` https://www.pexels.com/photo/3184397/
 - `p3616964` https://www.pexels.com/photo/3616964/
